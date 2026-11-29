@@ -36,4 +36,8 @@ internal object AppAttribute {
         const val MINUTES_PATTERN = "mm"
         const val DATE_PATTERN = "EEEE, d MMMM"
     }
+
+    object ControllerToast {
+        const val CONNECT_DELAY_MILLIS = 300L
+    }
 }
