@@ -32,8 +32,8 @@ import com.zeelauncher.core_common.constant.DASH
 import com.zeelauncher.core_common.constant.ONE
 import com.zeelauncher.core_common.constant.ONE_FLOAT
 import com.zeelauncher.core_common.locale.AppLanguage
-import com.zeelauncher.core_designsystem.R as DesignR
 import com.zeelauncher.core_designsystem.component.ZeeButtonHint
+import com.zeelauncher.core_designsystem.component.ZeeControllerKey
 import com.zeelauncher.core_designsystem.component.ZeeHintRow
 import com.zeelauncher.core_designsystem.component.ZeeModal
 import com.zeelauncher.core_designsystem.component.zeeBackHint
@@ -44,6 +44,7 @@ import com.zeelauncher.core_designsystem.theme.ZeeTheme
 import com.zeelauncher.core_designsystem.toast.LocalZeeToast
 import com.zeelauncher.core_designsystem.toast.ZeeToastIcon
 import com.zeelauncher.core_input.ObserveZeeActions
+import com.zeelauncher.core_model.input.ButtonLayout
 import com.zeelauncher.feature_settings.R
 import com.zeelauncher.feature_settings.attr.SettingsFeatureAttribute
 import com.zeelauncher.feature_settings.component.LicensesDialogContent
@@ -97,6 +98,7 @@ internal fun SettingsRoute(
         uiState = uiState,
         onRowClick = viewModel::onRowClick,
         onLanguageClick = viewModel::onLanguageClick,
+        onButtonLayoutClick = viewModel::onButtonLayoutClick,
     )
 
     ZeeOverlay(visible = uiState.isLicensesVisible) {
@@ -113,6 +115,7 @@ internal fun SettingsScreen(
     uiState: SettingsUiState,
     onRowClick: (SettingsRow) -> Unit,
     onLanguageClick: (AppLanguage) -> Unit,
+    onButtonLayoutClick: (ButtonLayout) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Column(modifier.fillMaxSize()) {
@@ -127,6 +130,7 @@ internal fun SettingsScreen(
                 state = uiState,
                 onRowClick = onRowClick,
                 onLanguageClick = onLanguageClick,
+                onButtonLayoutClick = onButtonLayoutClick,
                 modifier = Modifier.fillMaxWidth(SettingsFeatureAttribute.Screen.PANEL_WIDTH_FRACTION),
             )
         }
@@ -145,7 +149,7 @@ internal fun SettingsScreen(
             )
             ZeeHintRow(
                 listOf(
-                    ZeeButtonHint(stringResource(DesignR.string.zee_key_a), stringResource(R.string.settings_hint_select)),
+                    ZeeButtonHint(ZeeControllerKey.A, stringResource(R.string.settings_hint_select)),
                     zeeBackHint(),
                 ),
             )

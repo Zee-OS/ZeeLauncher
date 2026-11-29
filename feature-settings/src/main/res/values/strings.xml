@@ -10,6 +10,10 @@
     <string name="settings_language_en" translatable="false">EN</string>
     <string name="settings_language_id" translatable="false">ID</string>
 
+    <string name="settings_button_layout_title">Button layout</string>
+    <string name="settings_button_layout_xbox" translatable="false">XBOX</string>
+    <string name="settings_button_layout_playstation" translatable="false">PS</string>
+
     <string name="settings_sound_title">Sound effects</string>
 
     <string name="settings_licenses_title">Open source licenses</string>

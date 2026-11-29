@@ -31,6 +31,7 @@ import com.zeelauncher.core_common.constant.ONE_FLOAT
 import com.zeelauncher.core_common.constant.ONE_HUNDRED_FLOAT
 import com.zeelauncher.core_designsystem.R as DesignR
 import com.zeelauncher.core_designsystem.component.ZeeButtonHint
+import com.zeelauncher.core_designsystem.component.ZeeControllerKey
 import com.zeelauncher.core_designsystem.component.ZeeHintRow
 import com.zeelauncher.core_designsystem.modifier.hardShadow
 import com.zeelauncher.core_designsystem.theme.TextDimen
@@ -75,7 +76,7 @@ internal fun ColumnScope.StatusDrawerContent(status: DeviceStatus) {
     Spacer(Modifier.weight(ONE_FLOAT))
     ZeeHintRow(
         listOf(
-            ZeeButtonHint(stringResource(DesignR.string.zee_key_b), stringResource(R.string.status_hint_close)),
+            ZeeButtonHint(ZeeControllerKey.B, stringResource(R.string.status_hint_close)),
         ),
     )
 }

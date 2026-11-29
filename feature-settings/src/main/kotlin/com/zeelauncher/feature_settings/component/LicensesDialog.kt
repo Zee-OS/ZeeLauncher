@@ -10,12 +10,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.zeelauncher.core_common.constant.ONE
 import com.zeelauncher.core_designsystem.component.ZeeButtonHint
+import com.zeelauncher.core_designsystem.component.ZeeControllerKey
 import com.zeelauncher.core_designsystem.component.ZeeHintRow
 import com.zeelauncher.core_designsystem.modifier.noRippleClickable
 import com.zeelauncher.core_designsystem.theme.ZeeTheme
 import com.zeelauncher.feature_settings.R
 import com.zeelauncher.feature_settings.attr.SettingsFeatureAttribute
-import com.zeelauncher.core_designsystem.R as DesignR
 
 @Composable
 internal fun LicensesDialogContent(onOpenClick: () -> Unit) {
@@ -44,8 +44,8 @@ internal fun LicensesDialogContent(onOpenClick: () -> Unit) {
         Spacer(Modifier.height(SettingsFeatureAttribute.LicensesDialog.SectionSpacing))
         ZeeHintRow(
             listOf(
-                ZeeButtonHint(stringResource(DesignR.string.zee_key_a), stringResource(R.string.settings_hint_open_github)),
-                ZeeButtonHint(stringResource(DesignR.string.zee_key_b), stringResource(R.string.settings_hint_close)),
+                ZeeButtonHint(ZeeControllerKey.A, stringResource(R.string.settings_hint_open_github)),
+                ZeeButtonHint(ZeeControllerKey.B, stringResource(R.string.settings_hint_close)),
             ),
         )
     }

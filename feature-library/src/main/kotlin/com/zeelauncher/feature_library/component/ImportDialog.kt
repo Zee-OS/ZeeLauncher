@@ -11,9 +11,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import com.zeelauncher.core_common.constant.ONE
-import com.zeelauncher.core_designsystem.R as DesignR
 import com.zeelauncher.core_designsystem.component.ZeeAppGrid
 import com.zeelauncher.core_designsystem.component.ZeeButtonHint
+import com.zeelauncher.core_designsystem.component.ZeeControllerKey
 import com.zeelauncher.core_designsystem.component.ZeeHintRow
 import com.zeelauncher.core_designsystem.theme.Dimen
 import com.zeelauncher.core_designsystem.theme.ZeeTheme
@@ -59,8 +59,8 @@ internal fun ImportDialogContent(
     Spacer(Modifier.height(Dimen.Dp30))
     ZeeHintRow(
         listOf(
-            ZeeButtonHint(stringResource(DesignR.string.zee_key_a), stringResource(R.string.library_hint_import)),
-            ZeeButtonHint(stringResource(DesignR.string.zee_key_b), stringResource(R.string.library_hint_cancel)),
+            ZeeButtonHint(ZeeControllerKey.A, stringResource(R.string.library_hint_import)),
+            ZeeButtonHint(ZeeControllerKey.B, stringResource(R.string.library_hint_cancel)),
         ),
     )
 }

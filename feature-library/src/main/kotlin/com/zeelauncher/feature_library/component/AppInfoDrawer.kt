@@ -24,9 +24,9 @@ import com.zeelauncher.core_common.constant.DASH
 import com.zeelauncher.core_common.constant.ONE
 import com.zeelauncher.core_common.constant.ONE_FLOAT
 import com.zeelauncher.core_common.constant.TWO
-import com.zeelauncher.core_designsystem.R as DesignR
 import com.zeelauncher.core_designsystem.component.ZeeAppIcon
 import com.zeelauncher.core_designsystem.component.ZeeButtonHint
+import com.zeelauncher.core_designsystem.component.ZeeControllerKey
 import com.zeelauncher.core_designsystem.component.ZeeHintRow
 import com.zeelauncher.core_designsystem.component.ZeeListButton
 import com.zeelauncher.core_designsystem.theme.TextDimen
@@ -93,8 +93,8 @@ internal fun ColumnScope.AppInfoDrawerContent(
     Spacer(Modifier.weight(ONE_FLOAT))
     ZeeHintRow(
         listOf(
-            ZeeButtonHint(stringResource(DesignR.string.zee_key_a), stringResource(R.string.library_hint_select)),
-            ZeeButtonHint(stringResource(DesignR.string.zee_key_b), stringResource(R.string.library_hint_close)),
+            ZeeButtonHint(ZeeControllerKey.A, stringResource(R.string.library_hint_select)),
+            ZeeButtonHint(ZeeControllerKey.B, stringResource(R.string.library_hint_close)),
         ),
     )
 }

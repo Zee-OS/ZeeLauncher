@@ -16,6 +16,7 @@ import com.zeelauncher.core_common.constant.ONE_FLOAT
 import com.zeelauncher.core_common.constant.SPACE
 import com.zeelauncher.core_designsystem.component.ZeeButton
 import com.zeelauncher.core_designsystem.component.ZeeButtonHint
+import com.zeelauncher.core_designsystem.component.ZeeControllerKey
 import com.zeelauncher.core_designsystem.component.ZeeHintRow
 import com.zeelauncher.core_designsystem.component.zeeBackHint
 import com.zeelauncher.core_designsystem.theme.Dimen
@@ -23,7 +24,6 @@ import com.zeelauncher.core_designsystem.theme.ZeeTheme
 import com.zeelauncher.core_model.app.AppCategory
 import com.zeelauncher.core_model.app.InstalledApp
 import com.zeelauncher.feature_apps.R
-import com.zeelauncher.core_designsystem.R as DesignR
 
 @Composable
 internal fun AppsFooter(
@@ -58,7 +58,7 @@ internal fun AppsFooter(
         }
         ZeeHintRow(
             listOf(
-                ZeeButtonHint(stringResource(DesignR.string.zee_key_a), stringResource(R.string.apps_open)),
+                ZeeButtonHint(ZeeControllerKey.A, stringResource(R.string.apps_open)),
                 zeeBackHint(),
             ),
         )

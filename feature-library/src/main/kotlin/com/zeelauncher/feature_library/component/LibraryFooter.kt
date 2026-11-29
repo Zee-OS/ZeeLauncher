@@ -26,10 +26,10 @@ import com.zeelauncher.core_common.constant.ONE_FLOAT
 import com.zeelauncher.core_common.constant.SPACE
 import com.zeelauncher.core_common.constant.ZERO
 import com.zeelauncher.core_common.constant.ZERO_FLOAT
-import com.zeelauncher.core_designsystem.R as DesignR
 import com.zeelauncher.core_designsystem.component.ZeeButton
 import com.zeelauncher.core_designsystem.component.ZeeButtonHint
 import com.zeelauncher.core_designsystem.component.ZeeButtonVariant
+import com.zeelauncher.core_designsystem.component.ZeeControllerKey
 import com.zeelauncher.core_designsystem.component.ZeeHintRow
 import com.zeelauncher.core_designsystem.component.zeeBackHint
 import com.zeelauncher.core_designsystem.motion.ZeeMotion
@@ -95,7 +95,7 @@ internal fun LibraryFooter(
         ZeeHintRow(
             listOf(
                 ZeeButtonHint(
-                    key = stringResource(DesignR.string.zee_key_a),
+                    key = ZeeControllerKey.A,
                     label = stringResource(
                         if (item is LibraryItem.GameItem) R.string.library_hint_launch else R.string.library_hint_import,
                     ),
@@ -105,7 +105,7 @@ internal fun LibraryFooter(
         )
         SlidingHint(
             hint = ZeeButtonHint(
-                key = stringResource(DesignR.string.zee_key_x),
+                key = ZeeControllerKey.X,
                 label = stringResource(R.string.library_app_info),
             ),
             visible = item is LibraryItem.GameItem
