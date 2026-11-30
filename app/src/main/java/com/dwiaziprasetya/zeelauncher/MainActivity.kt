@@ -46,6 +46,7 @@ import com.zeelauncher.core_input.ZeeAction
 import com.zeelauncher.core_input.ZeeInputDispatcher
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
+import com.zeelauncher.core_data.usecase.HidePerformanceOverlayUseCase
 import com.zeelauncher.core_data.usecase.IsDefaultLauncherUseCase
 import com.zeelauncher.core_data.usecase.ObserveButtonLayoutUseCase
 
@@ -66,6 +67,9 @@ class MainActivity : ComponentActivity() {
 
     @Inject
     lateinit var observeButtonLayoutUseCase: ObserveButtonLayoutUseCase
+
+    @Inject
+    lateinit var hidePerformanceOverlayUseCase: HidePerformanceOverlayUseCase
 
     private val input = ZeeInputDispatcher()
 
@@ -109,6 +113,11 @@ class MainActivity : ComponentActivity() {
                 }
             }
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        hidePerformanceOverlayUseCase()
     }
 
     override fun onNewIntent(intent: Intent) {

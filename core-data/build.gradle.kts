@@ -14,6 +14,7 @@ dependencies {
     implementation(projects.coreDatastore)
     implementation(projects.coreScanner)
     implementation(projects.coreLaunch)
+    implementation(projects.corePerformance)
 
     testImplementation(libs.junit)
     testImplementation(libs.kotlinx.coroutines.test)

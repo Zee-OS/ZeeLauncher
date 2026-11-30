@@ -8,11 +8,15 @@ import com.zeelauncher.core_common.constant.ZERO
 import com.zeelauncher.core_common.locale.AppLanguage
 import com.zeelauncher.core_data.usecase.GetAppLanguageUseCase
 import com.zeelauncher.core_data.usecase.GetLauncherVersionUseCase
+import com.zeelauncher.core_data.usecase.HasOverlayPermissionUseCase
+import com.zeelauncher.core_data.usecase.HasUsageAccessUseCase
 import com.zeelauncher.core_data.usecase.IsDefaultLauncherUseCase
 import com.zeelauncher.core_data.usecase.ObserveButtonLayoutUseCase
+import com.zeelauncher.core_data.usecase.ObservePerformanceOverlayEnabledUseCase
 import com.zeelauncher.core_data.usecase.ObserveSoundEnabledUseCase
 import com.zeelauncher.core_data.usecase.SetAppLanguageUseCase
 import com.zeelauncher.core_data.usecase.SetButtonLayoutUseCase
+import com.zeelauncher.core_data.usecase.SetPerformanceOverlayEnabledUseCase
 import com.zeelauncher.core_data.usecase.SetSoundEnabledUseCase
 import com.zeelauncher.core_input.ZeeAction
 import com.zeelauncher.core_model.input.ButtonLayout
@@ -34,12 +38,16 @@ import javax.inject.Inject
 class SettingsViewModel @Inject constructor(
     observeSoundEnabledUseCase: ObserveSoundEnabledUseCase,
     observeButtonLayoutUseCase: ObserveButtonLayoutUseCase,
+    observePerformanceOverlayEnabledUseCase: ObservePerformanceOverlayEnabledUseCase,
     getLauncherVersionUseCase: GetLauncherVersionUseCase,
     private val setSoundEnabledUseCase: SetSoundEnabledUseCase,
     private val setButtonLayoutUseCase: SetButtonLayoutUseCase,
     private val getAppLanguageUseCase: GetAppLanguageUseCase,
     private val setAppLanguageUseCase: SetAppLanguageUseCase,
     private val isDefaultLauncherUseCase: IsDefaultLauncherUseCase,
+    private val setPerformanceOverlayEnabledUseCase: SetPerformanceOverlayEnabledUseCase,
+    private val hasOverlayPermissionUseCase: HasOverlayPermissionUseCase,
+    private val hasUsageAccessUseCase: HasUsageAccessUseCase,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(SettingsUiState())
@@ -59,6 +67,10 @@ class SettingsViewModel @Inject constructor(
             .onEach { layout -> _uiState.update { it.copy(buttonLayout = layout) } }
             .launchIn(viewModelScope)
 
+        observePerformanceOverlayEnabledUseCase()
+            .onEach { enabled -> _uiState.update { it.copy(performanceOverlayEnabled = enabled) } }
+            .launchIn(viewModelScope)
+
         viewModelScope.launch {
             val versionName = getLauncherVersionUseCase()
             _uiState.update { it.copy(versionName = versionName) }
@@ -67,9 +79,17 @@ class SettingsViewModel @Inject constructor(
     }
 
     fun refresh() {
+        val pendingStep = _uiState.value.pendingPermissionStep
         _uiState.update {
-            it.copy(isDefaultLauncher = isDefaultLauncherUseCase(), language = getAppLanguageUseCase())
+            it.copy(
+                isDefaultLauncher = isDefaultLauncherUseCase(),
+                language = getAppLanguageUseCase(),
+                hasOverlayPermission = hasOverlayPermissionUseCase(),
+                hasUsageAccess = hasUsageAccessUseCase(),
+                pendingPermissionStep = null,
+            )
         }
+        if (pendingStep != null) continuePerformanceOverlaySetup(pendingStep)
     }
 
     fun onAction(action: ZeeAction): Boolean {
@@ -117,6 +137,30 @@ class SettingsViewModel @Inject constructor(
         selectButtonLayout(layout)
     }
 
+    fun onOverlayPermissionDialogAction(action: ZeeAction): Boolean {
+        when (action) {
+            ZeeAction.Confirm -> confirmOverlayPermissions()
+            ZeeAction.Back -> dismissOverlayPermissionDialog()
+            else -> Unit
+        }
+        return true
+    }
+
+    fun confirmOverlayPermissions() {
+        dismissOverlayPermissionDialog()
+        requestPermission(
+            if (_uiState.value.hasOverlayPermission) {
+                OverlayPermissionStep.UsageAccess
+            } else {
+                OverlayPermissionStep.Overlay
+            },
+        )
+    }
+
+    fun dismissOverlayPermissionDialog() {
+        _uiState.update { it.copy(isOverlayPermissionDialogVisible = false) }
+    }
+
     fun openSourceCode() {
         closeLicenses()
         _effects.tryEmit(SettingsEffect.OpenSourceCode)
@@ -135,6 +179,7 @@ class SettingsViewModel @Inject constructor(
                 ButtonLayout.entries[(state.buttonLayout.ordinal + ONE) % ButtonLayout.entries.size],
             )
             SettingsRow.Sound -> viewModelScope.launch { setSoundEnabledUseCase(!state.soundEnabled) }
+            SettingsRow.PerformanceOverlay -> togglePerformanceOverlay(state)
             SettingsRow.Licenses -> _uiState.update { it.copy(isLicensesVisible = true) }
         }
     }
@@ -152,8 +197,41 @@ class SettingsViewModel @Inject constructor(
                 selectButtonLayout(target)
                 true
             }
-            SettingsRow.DefaultLauncher, SettingsRow.Sound, SettingsRow.Licenses -> false
+            SettingsRow.DefaultLauncher,
+            SettingsRow.Sound,
+            SettingsRow.PerformanceOverlay,
+            SettingsRow.Licenses,
+            -> false
         }
+    }
+
+    private fun togglePerformanceOverlay(state: SettingsUiState) {
+        when {
+            state.isPerformanceOverlayOn -> viewModelScope.launch { setPerformanceOverlayEnabledUseCase(false) }
+            state.hasOverlayPermission && state.hasUsageAccess ->
+                viewModelScope.launch { setPerformanceOverlayEnabledUseCase(true) }
+            else -> _uiState.update { it.copy(isOverlayPermissionDialogVisible = true) }
+        }
+    }
+
+    private fun continuePerformanceOverlaySetup(step: OverlayPermissionStep) {
+        val state = _uiState.value
+        when {
+            !state.hasOverlayPermission -> Unit
+            step == OverlayPermissionStep.Overlay && !state.hasUsageAccess ->
+                requestPermission(OverlayPermissionStep.UsageAccess)
+            state.hasUsageAccess -> viewModelScope.launch { setPerformanceOverlayEnabledUseCase(true) }
+        }
+    }
+
+    private fun requestPermission(step: OverlayPermissionStep) {
+        _uiState.update { it.copy(pendingPermissionStep = step) }
+        _effects.tryEmit(
+            when (step) {
+                OverlayPermissionStep.Overlay -> SettingsEffect.RequestOverlayPermission
+                OverlayPermissionStep.UsageAccess -> SettingsEffect.RequestUsageAccess
+            },
+        )
     }
 
     private fun selectButtonLayout(layout: ButtonLayout) {

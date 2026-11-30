@@ -4,12 +4,16 @@ import com.zeelauncher.core_data.datasource.InstalledAppsDataSource
 import com.zeelauncher.core_data.datasource.InstalledAppsDataSourceImpl
 import com.zeelauncher.core_data.datasource.LibraryLocalDataSource
 import com.zeelauncher.core_data.datasource.LibraryLocalDataSourceImpl
+import com.zeelauncher.core_data.datasource.PerformanceOverlayLocalDataSource
+import com.zeelauncher.core_data.datasource.PerformanceOverlayLocalDataSourceImpl
 import com.zeelauncher.core_data.datasource.SettingsLocalDataSource
 import com.zeelauncher.core_data.datasource.SettingsLocalDataSourceImpl
 import com.zeelauncher.core_data.repository.InstalledAppsRepository
 import com.zeelauncher.core_data.repository.InstalledAppsRepositoryImpl
 import com.zeelauncher.core_data.repository.LibraryRepository
 import com.zeelauncher.core_data.repository.LibraryRepositoryImpl
+import com.zeelauncher.core_data.repository.PerformanceOverlayRepository
+import com.zeelauncher.core_data.repository.PerformanceOverlayRepositoryImpl
 import com.zeelauncher.core_data.repository.SettingsRepository
 import com.zeelauncher.core_data.repository.SettingsRepositoryImpl
 import com.zeelauncher.core_data.usecase.AddGameToLibraryUseCase
@@ -22,6 +26,12 @@ import com.zeelauncher.core_data.usecase.GetImportableAppsUseCase
 import com.zeelauncher.core_data.usecase.GetImportableAppsUseCaseImpl
 import com.zeelauncher.core_data.usecase.GetLauncherVersionUseCase
 import com.zeelauncher.core_data.usecase.GetLauncherVersionUseCaseImpl
+import com.zeelauncher.core_data.usecase.HasOverlayPermissionUseCase
+import com.zeelauncher.core_data.usecase.HasOverlayPermissionUseCaseImpl
+import com.zeelauncher.core_data.usecase.HasUsageAccessUseCase
+import com.zeelauncher.core_data.usecase.HasUsageAccessUseCaseImpl
+import com.zeelauncher.core_data.usecase.HidePerformanceOverlayUseCase
+import com.zeelauncher.core_data.usecase.HidePerformanceOverlayUseCaseImpl
 import com.zeelauncher.core_data.usecase.IsDefaultLauncherUseCase
 import com.zeelauncher.core_data.usecase.IsDefaultLauncherUseCaseImpl
 import com.zeelauncher.core_data.usecase.LaunchAppUseCase
@@ -30,12 +40,20 @@ import com.zeelauncher.core_data.usecase.LaunchGameUseCase
 import com.zeelauncher.core_data.usecase.LaunchGameUseCaseImpl
 import com.zeelauncher.core_data.usecase.ObserveButtonLayoutUseCase
 import com.zeelauncher.core_data.usecase.ObserveButtonLayoutUseCaseImpl
+import com.zeelauncher.core_data.usecase.ObserveGameInForegroundUseCase
+import com.zeelauncher.core_data.usecase.ObserveGameInForegroundUseCaseImpl
 import com.zeelauncher.core_data.usecase.ObserveInstalledAppsUseCase
 import com.zeelauncher.core_data.usecase.ObserveInstalledAppsUseCaseImpl
 import com.zeelauncher.core_data.usecase.ObserveLibrarySyncResultsUseCase
 import com.zeelauncher.core_data.usecase.ObserveLibrarySyncResultsUseCaseImpl
 import com.zeelauncher.core_data.usecase.ObserveLibraryUseCase
 import com.zeelauncher.core_data.usecase.ObserveLibraryUseCaseImpl
+import com.zeelauncher.core_data.usecase.ObservePerformanceMetricsUseCase
+import com.zeelauncher.core_data.usecase.ObservePerformanceMetricsUseCaseImpl
+import com.zeelauncher.core_data.usecase.ObservePerformanceOverlayEnabledUseCase
+import com.zeelauncher.core_data.usecase.ObservePerformanceOverlayEnabledUseCaseImpl
+import com.zeelauncher.core_data.usecase.ObservePerformanceOverlayLayoutUseCase
+import com.zeelauncher.core_data.usecase.ObservePerformanceOverlayLayoutUseCaseImpl
 import com.zeelauncher.core_data.usecase.ObserveSoundEnabledUseCase
 import com.zeelauncher.core_data.usecase.ObserveSoundEnabledUseCaseImpl
 import com.zeelauncher.core_data.usecase.RemoveGameFromLibraryUseCase
@@ -44,6 +62,12 @@ import com.zeelauncher.core_data.usecase.SetAppLanguageUseCase
 import com.zeelauncher.core_data.usecase.SetAppLanguageUseCaseImpl
 import com.zeelauncher.core_data.usecase.SetButtonLayoutUseCase
 import com.zeelauncher.core_data.usecase.SetButtonLayoutUseCaseImpl
+import com.zeelauncher.core_data.usecase.SetPerformanceOverlayEnabledUseCase
+import com.zeelauncher.core_data.usecase.SetPerformanceOverlayEnabledUseCaseImpl
+import com.zeelauncher.core_data.usecase.SetPerformanceOverlayModeUseCase
+import com.zeelauncher.core_data.usecase.SetPerformanceOverlayModeUseCaseImpl
+import com.zeelauncher.core_data.usecase.SetPerformanceOverlayPositionUseCase
+import com.zeelauncher.core_data.usecase.SetPerformanceOverlayPositionUseCaseImpl
 import com.zeelauncher.core_data.usecase.SetSoundEnabledUseCase
 import com.zeelauncher.core_data.usecase.SetSoundEnabledUseCaseImpl
 import com.zeelauncher.core_data.usecase.SyncLibraryUseCase
@@ -137,4 +161,58 @@ internal abstract class DataModule {
 
     @Binds
     abstract fun bindsSetButtonLayoutUseCase(impl: SetButtonLayoutUseCaseImpl): SetButtonLayoutUseCase
+
+    @Binds
+    abstract fun bindsPerformanceOverlayLocalDataSource(
+        impl: PerformanceOverlayLocalDataSourceImpl,
+    ): PerformanceOverlayLocalDataSource
+
+    @Binds
+    abstract fun bindsPerformanceOverlayRepository(impl: PerformanceOverlayRepositoryImpl): PerformanceOverlayRepository
+
+    @Binds
+    abstract fun bindsObservePerformanceOverlayEnabledUseCase(
+        impl: ObservePerformanceOverlayEnabledUseCaseImpl,
+    ): ObservePerformanceOverlayEnabledUseCase
+
+    @Binds
+    abstract fun bindsSetPerformanceOverlayEnabledUseCase(
+        impl: SetPerformanceOverlayEnabledUseCaseImpl,
+    ): SetPerformanceOverlayEnabledUseCase
+
+    @Binds
+    abstract fun bindsHasOverlayPermissionUseCase(impl: HasOverlayPermissionUseCaseImpl): HasOverlayPermissionUseCase
+
+    @Binds
+    abstract fun bindsObservePerformanceOverlayLayoutUseCase(
+        impl: ObservePerformanceOverlayLayoutUseCaseImpl,
+    ): ObservePerformanceOverlayLayoutUseCase
+
+    @Binds
+    abstract fun bindsSetPerformanceOverlayModeUseCase(
+        impl: SetPerformanceOverlayModeUseCaseImpl,
+    ): SetPerformanceOverlayModeUseCase
+
+    @Binds
+    abstract fun bindsSetPerformanceOverlayPositionUseCase(
+        impl: SetPerformanceOverlayPositionUseCaseImpl,
+    ): SetPerformanceOverlayPositionUseCase
+
+    @Binds
+    abstract fun bindsObservePerformanceMetricsUseCase(
+        impl: ObservePerformanceMetricsUseCaseImpl,
+    ): ObservePerformanceMetricsUseCase
+
+    @Binds
+    abstract fun bindsHidePerformanceOverlayUseCase(
+        impl: HidePerformanceOverlayUseCaseImpl,
+    ): HidePerformanceOverlayUseCase
+
+    @Binds
+    abstract fun bindsHasUsageAccessUseCase(impl: HasUsageAccessUseCaseImpl): HasUsageAccessUseCase
+
+    @Binds
+    abstract fun bindsObserveGameInForegroundUseCase(
+        impl: ObserveGameInForegroundUseCaseImpl,
+    ): ObserveGameInForegroundUseCase
 }

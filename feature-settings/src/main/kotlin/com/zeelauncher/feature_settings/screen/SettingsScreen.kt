@@ -48,6 +48,7 @@ import com.zeelauncher.core_model.input.ButtonLayout
 import com.zeelauncher.feature_settings.R
 import com.zeelauncher.feature_settings.attr.SettingsFeatureAttribute
 import com.zeelauncher.feature_settings.component.LicensesDialogContent
+import com.zeelauncher.feature_settings.component.OverlayPermissionDialogContent
 import com.zeelauncher.feature_settings.component.SettingsPanel
 import com.zeelauncher.feature_settings.viewmodel.SettingsEffect
 import com.zeelauncher.feature_settings.viewmodel.SettingsRow
@@ -85,6 +86,8 @@ internal fun SettingsRoute(
                     }
                 }
                 SettingsEffect.Recreate -> context.findActivity()?.recreate()
+                SettingsEffect.RequestOverlayPermission -> context.openOverlayPermissionSettings()
+                SettingsEffect.RequestUsageAccess -> context.openUsageAccessSettings()
                 SettingsEffect.OpenSourceCode -> {
                     if (!context.openUrl(resources.getString(R.string.settings_source_url))) {
                         toast.show(resources.getString(R.string.settings_toast_no_browser), ZeeToastIcon.Close)
@@ -100,6 +103,17 @@ internal fun SettingsRoute(
         onLanguageClick = viewModel::onLanguageClick,
         onButtonLayoutClick = viewModel::onButtonLayoutClick,
     )
+
+    ZeeOverlay(visible = uiState.isOverlayPermissionDialogVisible) {
+        val isActive = isOverlayActive
+        ObserveZeeActions { action -> isActive && viewModel.onOverlayPermissionDialogAction(action) }
+        ZeeModal(onDismiss = viewModel::dismissOverlayPermissionDialog) {
+            OverlayPermissionDialogContent(
+                onContinueClick = viewModel::confirmOverlayPermissions,
+                onCancelClick = viewModel::dismissOverlayPermissionDialog,
+            )
+        }
+    }
 
     ZeeOverlay(visible = uiState.isLicensesVisible) {
         val isActive = isOverlayActive
@@ -162,6 +176,24 @@ private fun Context.openHomeSettings() {
         startActivity(Intent(Settings.ACTION_HOME_SETTINGS))
     } catch (exception: ActivityNotFoundException) {
         startActivity(Intent(Settings.ACTION_SETTINGS))
+    }
+}
+
+private fun Context.openOverlayPermissionSettings() {
+    val uri = Uri.fromParts(SettingsFeatureAttribute.Permission.PACKAGE_SCHEME, packageName, null)
+    try {
+        startActivity(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, uri))
+    } catch (exception: ActivityNotFoundException) {
+        startActivity(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION))
+    }
+}
+
+private fun Context.openUsageAccessSettings() {
+    val uri = Uri.fromParts(SettingsFeatureAttribute.Permission.PACKAGE_SCHEME, packageName, null)
+    try {
+        startActivity(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS, uri))
+    } catch (exception: ActivityNotFoundException) {
+        startActivity(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS))
     }
 }
 

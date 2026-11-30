@@ -149,6 +149,7 @@ private fun RowControl(
             onSelect = onButtonLayoutClick,
         )
         SettingsRow.Sound -> SettingsToggle(checked = state.soundEnabled, onClick = onClick)
+        SettingsRow.PerformanceOverlay -> SettingsToggle(checked = state.isPerformanceOverlayOn, onClick = onClick)
         SettingsRow.Licenses -> ZeeButton(
             label = stringResource(R.string.settings_licenses_action),
             onClick = onClick,
@@ -162,6 +163,7 @@ private fun SettingsRow.titleRes(): Int = when (this) {
     SettingsRow.Language -> R.string.settings_language_title
     SettingsRow.ButtonLayout -> R.string.settings_button_layout_title
     SettingsRow.Sound -> R.string.settings_sound_title
+    SettingsRow.PerformanceOverlay -> R.string.settings_performance_overlay_title
     SettingsRow.Licenses -> R.string.settings_licenses_title
 }
 
