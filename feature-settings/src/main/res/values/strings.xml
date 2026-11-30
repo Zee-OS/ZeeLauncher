@@ -25,7 +25,7 @@
     <string name="settings_licenses_title">Open source licenses</string>
     <string name="settings_licenses_action">VIEW</string>
     <string name="settings_licenses_dialog_title">OPEN SOURCE LICENSES</string>
-    <string name="settings_licenses_dialog_body">ZeeLauncher is open source under the Apache 2.0 license. Source code and the licenses of every library and font used are on GitHub.</string>
+    <string name="settings_licenses_dialog_body">ZeeLauncher is open source (Apache 2.0). Source code and library and font licenses are on GitHub.</string>
 
     <string name="settings_source_label" translatable="false">github.com/Zee-OS/ZeeLauncher</string>
     <string name="settings_source_url" translatable="false">https://github.com/Zee-OS/ZeeLauncher</string>
