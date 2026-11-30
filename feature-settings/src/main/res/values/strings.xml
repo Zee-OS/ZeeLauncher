@@ -16,6 +16,12 @@
 
     <string name="settings_sound_title">Sound effects</string>
 
+    <string name="settings_performance_overlay_title">Performance overlay</string>
+    <string name="settings_overlay_dialog_title">2 QUICK PERMISSIONS</string>
+    <string name="settings_overlay_dialog_body">• Display over other apps: shows the overlay\n• Usage access: hides it when you leave the game\n\nNothing leaves your phone. See a warning? Just tap OK.</string>
+    <string name="settings_overlay_dialog_continue">CONTINUE</string>
+    <string name="settings_overlay_dialog_cancel">CANCEL</string>
+
     <string name="settings_licenses_title">Open source licenses</string>
     <string name="settings_licenses_action">VIEW</string>
     <string name="settings_licenses_dialog_title">OPEN SOURCE LICENSES</string>

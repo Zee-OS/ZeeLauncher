@@ -12,6 +12,12 @@
 
     <string name="settings_sound_title">Efek suara</string>
 
+    <string name="settings_performance_overlay_title">Overlay performa</string>
+    <string name="settings_overlay_dialog_title">2 IZIN SINGKAT</string>
+    <string name="settings_overlay_dialog_body">• Tampil di atas aplikasi lain: buat munculin overlay\n• Usage access: biar overlay ilang pas keluar game\n\nData tetap di HP kamu. Ada peringatan? Tekan OK aja.</string>
+    <string name="settings_overlay_dialog_continue">LANJUT</string>
+    <string name="settings_overlay_dialog_cancel">BATAL</string>
+
     <string name="settings_licenses_title">Lisensi open source</string>
     <string name="settings_licenses_action">LIHAT</string>
     <string name="settings_licenses_dialog_title">LISENSI OPEN SOURCE</string>

@@ -56,6 +56,7 @@ dependencies {
     implementation(projects.featureLibrary)
     implementation(projects.featureApps)
     implementation(projects.featureSettings)
+    implementation(projects.featurePerformance)
     implementation(projects.coreScanner)
     implementation(projects.coreDatabase)
     implementation(projects.coreData)

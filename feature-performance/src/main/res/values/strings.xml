@@ -1,0 +1,16 @@
+<resources>
+    <string name="performance_notification_channel">Performance overlay</string>
+    <string name="performance_notification_title">Performance overlay is on</string>
+    <string name="performance_notification_text">Tap to return to ZeeLauncher</string>
+    <string name="performance_notification_close">Close overlay</string>
+
+    <string name="performance_label_temp" translatable="false">TEMP</string>
+    <string name="performance_label_cpu" translatable="false">CPU</string>
+    <string name="performance_label_bat" translatable="false">BAT</string>
+    <string name="performance_label_ram" translatable="false">RAM</string>
+    <string name="performance_label_fps" translatable="false">FPS</string>
+
+    <string name="performance_value_temperature" translatable="false">%1$d°C</string>
+    <string name="performance_value_percent" translatable="false">%1$d%%</string>
+    <string name="performance_value_ram" translatable="false">%1$.1f GB</string>
+</resources>

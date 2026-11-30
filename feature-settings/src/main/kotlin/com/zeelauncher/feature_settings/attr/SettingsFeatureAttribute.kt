@@ -19,6 +19,14 @@ internal object SettingsFeatureAttribute {
         val SectionSpacing = Dimen.Dp36
     }
 
+    object OverlayDialog {
+        val Width = Dimen.Dp510
+        val TitleSpacing = Dimen.Dp22
+        val ButtonsSpacing = Dimen.Dp30
+        val ButtonGap = Dimen.Dp20
+        val HintSpacing = Dimen.Dp48
+    }
+
     object Controls {
         const val KNOB_LABEL = "settings_toggle_knob"
         val ToggleWidth = Dimen.Dp84
@@ -30,6 +38,10 @@ internal object SettingsFeatureAttribute {
 
     object Screen {
         const val PANEL_WIDTH_FRACTION = 0.6f
+    }
+
+    object Permission {
+        const val PACKAGE_SCHEME = "package"
     }
 
     object ViewModel {
