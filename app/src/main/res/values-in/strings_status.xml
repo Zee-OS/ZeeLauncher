@@ -2,5 +2,5 @@
     <string name="status_network">JARINGAN</string>
     <string name="status_network_mobile">DATA SELULER</string>
     <string name="status_battery">BATERAI</string>
-    <string name="status_battery_charging">BATERAI · MENGISI</string>
+    <string name="status_battery_charging">BATERAI · NGECAS</string>
 </resources>

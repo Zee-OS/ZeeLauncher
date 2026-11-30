@@ -1,5 +1,5 @@
 <resources>
-    <string name="apps_toast_app_not_found">APP TIDAK DITEMUKAN</string>
+    <string name="apps_toast_app_not_found">APP GAK KETEMU</string>
 
     <string name="apps_category_image">GAMBAR</string>
     <string name="apps_category_social">SOSIAL</string>

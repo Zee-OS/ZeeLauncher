@@ -1,14 +1,14 @@
 <resources>
-    <string name="settings_status_on">AKTIF</string>
+    <string name="settings_status_on">NYALA</string>
     <string name="settings_status_off">MATI</string>
 
     <string name="settings_default_launcher_title">Launcher default</string>
-    <string name="settings_default_launcher_set">JADIKAN DEFAULT</string>
-    <string name="settings_default_launcher_change">UBAH</string>
+    <string name="settings_default_launcher_set">JADIIN DEFAULT</string>
+    <string name="settings_default_launcher_change">GANTI</string>
 
     <string name="settings_language_title">Bahasa</string>
 
-    <string name="settings_button_layout_title">Tata letak tombol</string>
+    <string name="settings_button_layout_title">Layout tombol</string>
 
     <string name="settings_sound_title">Efek suara</string>
 
@@ -21,7 +21,7 @@
     <string name="settings_licenses_title">Lisensi open source</string>
     <string name="settings_licenses_action">LIHAT</string>
     <string name="settings_licenses_dialog_title">LISENSI OPEN SOURCE</string>
-    <string name="settings_licenses_dialog_body">ZeeLauncher adalah proyek open source berlisensi Apache 2.0. Kode sumber dan lisensi semua library serta font yang dipakai ada di GitHub.</string>
+    <string name="settings_licenses_dialog_body">ZeeLauncher itu open source (Apache 2.0). Kode, lisensi library, dan font-nya ada di GitHub.</string>
 
-    <string name="settings_toast_no_browser">BROWSER TIDAK DITEMUKAN</string>
+    <string name="settings_toast_no_browser">BROWSER GAK KETEMU</string>
 </resources>
