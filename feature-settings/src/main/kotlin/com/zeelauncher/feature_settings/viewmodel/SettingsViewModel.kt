@@ -9,10 +9,13 @@ import com.zeelauncher.core_common.locale.AppLanguage
 import com.zeelauncher.core_data.usecase.GetAppLanguageUseCase
 import com.zeelauncher.core_data.usecase.GetLauncherVersionUseCase
 import com.zeelauncher.core_data.usecase.IsDefaultLauncherUseCase
+import com.zeelauncher.core_data.usecase.ObserveButtonLayoutUseCase
 import com.zeelauncher.core_data.usecase.ObserveSoundEnabledUseCase
 import com.zeelauncher.core_data.usecase.SetAppLanguageUseCase
+import com.zeelauncher.core_data.usecase.SetButtonLayoutUseCase
 import com.zeelauncher.core_data.usecase.SetSoundEnabledUseCase
 import com.zeelauncher.core_input.ZeeAction
+import com.zeelauncher.core_model.input.ButtonLayout
 import com.zeelauncher.feature_settings.attr.SettingsFeatureAttribute
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -30,8 +33,10 @@ import javax.inject.Inject
 @HiltViewModel
 class SettingsViewModel @Inject constructor(
     observeSoundEnabledUseCase: ObserveSoundEnabledUseCase,
+    observeButtonLayoutUseCase: ObserveButtonLayoutUseCase,
     getLauncherVersionUseCase: GetLauncherVersionUseCase,
     private val setSoundEnabledUseCase: SetSoundEnabledUseCase,
+    private val setButtonLayoutUseCase: SetButtonLayoutUseCase,
     private val getAppLanguageUseCase: GetAppLanguageUseCase,
     private val setAppLanguageUseCase: SetAppLanguageUseCase,
     private val isDefaultLauncherUseCase: IsDefaultLauncherUseCase,
@@ -50,6 +55,10 @@ class SettingsViewModel @Inject constructor(
             .onEach { enabled -> _uiState.update { it.copy(soundEnabled = enabled) } }
             .launchIn(viewModelScope)
 
+        observeButtonLayoutUseCase()
+            .onEach { layout -> _uiState.update { it.copy(buttonLayout = layout) } }
+            .launchIn(viewModelScope)
+
         viewModelScope.launch {
             val versionName = getLauncherVersionUseCase()
             _uiState.update { it.copy(versionName = versionName) }
@@ -65,7 +74,6 @@ class SettingsViewModel @Inject constructor(
 
     fun onAction(action: ZeeAction): Boolean {
         val state = _uiState.value
-        val isLanguageRow = state.selectedRow == SettingsRow.Language
         return when (action) {
             ZeeAction.Up -> {
                 moveRow(MINUS_ONE)
@@ -79,8 +87,8 @@ class SettingsViewModel @Inject constructor(
                 activate(state.selectedRow)
                 true
             }
-            ZeeAction.Left -> isLanguageRow && stepLanguage(MINUS_ONE)
-            ZeeAction.Right -> isLanguageRow && stepLanguage(ONE)
+            ZeeAction.Left -> stepOption(state.selectedRow, MINUS_ONE)
+            ZeeAction.Right -> stepOption(state.selectedRow, ONE)
             ZeeAction.Back, ZeeAction.PreviousTab, ZeeAction.NextTab, ZeeAction.AppInfo, ZeeAction.Menu, ZeeAction.Search -> false
         }
     }
@@ -104,6 +112,11 @@ class SettingsViewModel @Inject constructor(
         selectLanguage(language)
     }
 
+    fun onButtonLayoutClick(layout: ButtonLayout) {
+        focusRow(SettingsRow.ButtonLayout)
+        selectButtonLayout(layout)
+    }
+
     fun openSourceCode() {
         closeLicenses()
         _effects.tryEmit(SettingsEffect.OpenSourceCode)
@@ -118,15 +131,35 @@ class SettingsViewModel @Inject constructor(
         when (row) {
             SettingsRow.DefaultLauncher -> _effects.tryEmit(SettingsEffect.OpenDefaultLauncher(state.isDefaultLauncher))
             SettingsRow.Language -> selectLanguage(AppLanguage.entries[(state.language.ordinal + ONE) % AppLanguage.entries.size])
+            SettingsRow.ButtonLayout -> selectButtonLayout(
+                ButtonLayout.entries[(state.buttonLayout.ordinal + ONE) % ButtonLayout.entries.size],
+            )
             SettingsRow.Sound -> viewModelScope.launch { setSoundEnabledUseCase(!state.soundEnabled) }
             SettingsRow.Licenses -> _uiState.update { it.copy(isLicensesVisible = true) }
         }
     }
 
-    private fun stepLanguage(delta: Int): Boolean {
-        val target = AppLanguage.entries.getOrNull(_uiState.value.language.ordinal + delta) ?: return false
-        selectLanguage(target)
-        return true
+    private fun stepOption(row: SettingsRow, delta: Int): Boolean {
+        val state = _uiState.value
+        return when (row) {
+            SettingsRow.Language -> {
+                val target = AppLanguage.entries.getOrNull(state.language.ordinal + delta) ?: return false
+                selectLanguage(target)
+                true
+            }
+            SettingsRow.ButtonLayout -> {
+                val target = ButtonLayout.entries.getOrNull(state.buttonLayout.ordinal + delta) ?: return false
+                selectButtonLayout(target)
+                true
+            }
+            SettingsRow.DefaultLauncher, SettingsRow.Sound, SettingsRow.Licenses -> false
+        }
+    }
+
+    private fun selectButtonLayout(layout: ButtonLayout) {
+        if (layout == _uiState.value.buttonLayout) return
+        _uiState.update { it.copy(buttonLayout = layout) }
+        viewModelScope.launch { setButtonLayoutUseCase(layout) }
     }
 
     private fun selectLanguage(language: AppLanguage) {

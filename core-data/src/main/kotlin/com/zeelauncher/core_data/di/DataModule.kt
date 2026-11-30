@@ -28,6 +28,8 @@ import com.zeelauncher.core_data.usecase.LaunchAppUseCase
 import com.zeelauncher.core_data.usecase.LaunchAppUseCaseImpl
 import com.zeelauncher.core_data.usecase.LaunchGameUseCase
 import com.zeelauncher.core_data.usecase.LaunchGameUseCaseImpl
+import com.zeelauncher.core_data.usecase.ObserveButtonLayoutUseCase
+import com.zeelauncher.core_data.usecase.ObserveButtonLayoutUseCaseImpl
 import com.zeelauncher.core_data.usecase.ObserveInstalledAppsUseCase
 import com.zeelauncher.core_data.usecase.ObserveInstalledAppsUseCaseImpl
 import com.zeelauncher.core_data.usecase.ObserveLibrarySyncResultsUseCase
@@ -40,6 +42,8 @@ import com.zeelauncher.core_data.usecase.RemoveGameFromLibraryUseCase
 import com.zeelauncher.core_data.usecase.RemoveGameFromLibraryUseCaseImpl
 import com.zeelauncher.core_data.usecase.SetAppLanguageUseCase
 import com.zeelauncher.core_data.usecase.SetAppLanguageUseCaseImpl
+import com.zeelauncher.core_data.usecase.SetButtonLayoutUseCase
+import com.zeelauncher.core_data.usecase.SetButtonLayoutUseCaseImpl
 import com.zeelauncher.core_data.usecase.SetSoundEnabledUseCase
 import com.zeelauncher.core_data.usecase.SetSoundEnabledUseCaseImpl
 import com.zeelauncher.core_data.usecase.SyncLibraryUseCase
@@ -127,4 +131,10 @@ internal abstract class DataModule {
 
     @Binds
     abstract fun bindsSetSoundEnabledUseCase(impl: SetSoundEnabledUseCaseImpl): SetSoundEnabledUseCase
+
+    @Binds
+    abstract fun bindsObserveButtonLayoutUseCase(impl: ObserveButtonLayoutUseCaseImpl): ObserveButtonLayoutUseCase
+
+    @Binds
+    abstract fun bindsSetButtonLayoutUseCase(impl: SetButtonLayoutUseCaseImpl): SetButtonLayoutUseCase
 }

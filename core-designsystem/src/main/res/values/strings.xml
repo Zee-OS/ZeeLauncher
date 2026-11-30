@@ -3,6 +3,8 @@
     <string name="zee_logo_suffix" translatable="false">Launcher</string>
     <string name="zee_key_l1" translatable="false">L1</string>
     <string name="zee_key_r1" translatable="false">R1</string>
+    <string name="zee_key_lb" translatable="false">LB</string>
+    <string name="zee_key_rb" translatable="false">RB</string>
     <string name="zee_key_a" translatable="false">A</string>
     <string name="zee_key_b" translatable="false">B</string>
     <string name="zee_key_x" translatable="false">X</string>

@@ -2,6 +2,7 @@ package com.zeelauncher.core_designsystem.attr
 
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.ui.text.TextStyle
+import com.zeelauncher.core_designsystem.theme.Dimen
 import com.zeelauncher.core_designsystem.theme.Rajdhani
 import com.zeelauncher.core_designsystem.theme.ZeeDarkColors
 
@@ -26,6 +27,11 @@ internal object DesignSystemAttribute {
             onSurfaceVariant = ZeeDarkColors.contentSecondary,
             outline = ZeeDarkColors.content,
         )
+    }
+
+    object ButtonSymbol {
+        val Size = Dimen.Dp14
+        val Stroke = Dimen.Dp2_5
     }
 
     object HintRow {

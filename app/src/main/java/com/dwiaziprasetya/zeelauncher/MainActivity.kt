@@ -13,6 +13,8 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.core.splashscreen.SplashScreen
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
@@ -28,6 +30,7 @@ import com.zeelauncher.core_common.home.HomeRequests
 import com.zeelauncher.core_common.locale.AppLocale
 import com.zeelauncher.core_common.startup.AppReadiness
 import com.zeelauncher.core_data.usecase.ObserveSoundEnabledUseCase
+import com.zeelauncher.core_designsystem.component.LocalZeeButtonLayout
 import com.zeelauncher.core_designsystem.layout.ZeeCanvas
 import com.zeelauncher.core_designsystem.motion.ZeeMotion
 import com.zeelauncher.core_designsystem.overlay.LocalZeeOverlayHost
@@ -44,6 +47,7 @@ import com.zeelauncher.core_input.ZeeInputDispatcher
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 import com.zeelauncher.core_data.usecase.IsDefaultLauncherUseCase
+import com.zeelauncher.core_data.usecase.ObserveButtonLayoutUseCase
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
@@ -59,6 +63,9 @@ class MainActivity : ComponentActivity() {
 
     @Inject
     lateinit var isDefaultLauncherUseCase: IsDefaultLauncherUseCase
+
+    @Inject
+    lateinit var observeButtonLayoutUseCase: ObserveButtonLayoutUseCase
 
     private val input = ZeeInputDispatcher()
 
@@ -78,7 +85,9 @@ class MainActivity : ComponentActivity() {
             if (!input.dispatch(ZeeAction.Back) && !isDefaultLauncherUseCase()) moveTaskToBack(true)
         }
         val sounds = attachInputSounds(input, observeSoundEnabledUseCase())
+        val buttonLayouts = observeButtonLayoutUseCase()
         setContent {
+            val buttonLayout by buttonLayouts.collectAsState(initial = LocalZeeButtonLayout.current)
             val overlayHost = remember { ZeeOverlayHostState() }
             val toastHost = remember { ZeeToastHostState() }
             CompositionLocalProvider(
@@ -86,6 +95,7 @@ class MainActivity : ComponentActivity() {
                 LocalZeeOverlayHost provides overlayHost,
                 LocalZeeToast provides toastHost,
                 LocalZeeSound provides sounds,
+                LocalZeeButtonLayout provides buttonLayout,
             ) {
                 ZeeLauncherTheme {
                     ZeeCanvas {

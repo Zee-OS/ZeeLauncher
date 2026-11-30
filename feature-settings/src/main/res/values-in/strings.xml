@@ -8,6 +8,8 @@
 
     <string name="settings_language_title">Bahasa</string>
 
+    <string name="settings_button_layout_title">Tata letak tombol</string>
+
     <string name="settings_sound_title">Efek suara</string>
 
     <string name="settings_licenses_title">Lisensi open source</string>

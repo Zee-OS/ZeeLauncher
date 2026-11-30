@@ -17,11 +17,11 @@ import com.zeelauncher.core_designsystem.theme.Dimen
 import com.zeelauncher.core_designsystem.theme.ZeeTheme
 
 @Immutable
-data class ZeeButtonHint(val key: String, val label: String)
+data class ZeeButtonHint(val key: ZeeControllerKey, val label: String)
 
 @Composable
 fun zeeBackHint(): ZeeButtonHint = ZeeButtonHint(
-    key = stringResource(R.string.zee_key_b),
+    key = ZeeControllerKey.B,
     label = stringResource(R.string.zee_hint_back),
 )
 

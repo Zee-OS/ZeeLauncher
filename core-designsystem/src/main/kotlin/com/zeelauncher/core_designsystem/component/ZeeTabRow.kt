@@ -10,9 +10,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
 import com.zeelauncher.core_common.constant.ONE
-import com.zeelauncher.core_designsystem.R
 import com.zeelauncher.core_designsystem.modifier.hardShadow
 import com.zeelauncher.core_designsystem.modifier.noRippleClickable
 import com.zeelauncher.core_designsystem.sound.ZeeSoundEffect
@@ -60,7 +58,7 @@ fun ZeeTabRow(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         ZeeKeyBadge(
-            label = stringResource(R.string.zee_key_l1),
+            key = ZeeControllerKey.L1,
             modifier = Modifier.noRippleClickable(ZeeSoundEffect.Tab, onPrevious),
             minWidth = ZeeDimens.BadgeWideMinWidth,
         )
@@ -68,7 +66,7 @@ fun ZeeTabRow(
             ZeeTab(label, index == selectedIndex, onClick = { onTabClick(index) })
         }
         ZeeKeyBadge(
-            label = stringResource(R.string.zee_key_r1),
+            key = ZeeControllerKey.R1,
             modifier = Modifier.noRippleClickable(ZeeSoundEffect.Tab, onNext),
             minWidth = ZeeDimens.BadgeWideMinWidth,
         )

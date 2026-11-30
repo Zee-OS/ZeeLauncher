@@ -20,6 +20,7 @@ import com.zeelauncher.core_common.constant.ONE
 import com.zeelauncher.core_common.constant.ONE_FLOAT
 import com.zeelauncher.core_common.constant.ZERO
 import com.zeelauncher.core_common.locale.AppLanguage
+import com.zeelauncher.core_designsystem.component.LocalZeeButtonLayout
 import com.zeelauncher.core_designsystem.component.ZeeButton
 import com.zeelauncher.core_designsystem.component.ZeeButtonVariant
 import com.zeelauncher.core_designsystem.modifier.hardShadow
@@ -27,6 +28,7 @@ import com.zeelauncher.core_designsystem.modifier.noRippleClickable
 import com.zeelauncher.core_designsystem.theme.TextDimen
 import com.zeelauncher.core_designsystem.theme.ZeeDimens
 import com.zeelauncher.core_designsystem.theme.ZeeTheme
+import com.zeelauncher.core_model.input.ButtonLayout
 import com.zeelauncher.feature_settings.R
 import com.zeelauncher.feature_settings.attr.SettingsFeatureAttribute
 import com.zeelauncher.feature_settings.viewmodel.SettingsRow
@@ -37,6 +39,7 @@ internal fun SettingsPanel(
     state: SettingsUiState,
     onRowClick: (SettingsRow) -> Unit,
     onLanguageClick: (AppLanguage) -> Unit,
+    onButtonLayoutClick: (ButtonLayout) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val colors = ZeeTheme.colors
@@ -57,6 +60,7 @@ internal fun SettingsPanel(
                 isFocused = index == state.rowIndex,
                 onClick = { onRowClick(row) },
                 onLanguageClick = onLanguageClick,
+                onButtonLayoutClick = onButtonLayoutClick,
             )
         }
     }
@@ -80,6 +84,7 @@ private fun SettingsRowItem(
     isFocused: Boolean,
     onClick: () -> Unit,
     onLanguageClick: (AppLanguage) -> Unit,
+    onButtonLayoutClick: (ButtonLayout) -> Unit,
 ) {
     val colors = ZeeTheme.colors
     Row(
@@ -101,7 +106,13 @@ private fun SettingsRowItem(
             modifier = Modifier.weight(ONE_FLOAT),
         )
         Spacer(Modifier.width(SettingsFeatureAttribute.Panel.ControlSpacing))
-        RowControl(row = row, state = state, onClick = onClick, onLanguageClick = onLanguageClick)
+        RowControl(
+            row = row,
+            state = state,
+            onClick = onClick,
+            onLanguageClick = onLanguageClick,
+            onButtonLayoutClick = onButtonLayoutClick,
+        )
     }
 }
 
@@ -111,6 +122,7 @@ private fun RowControl(
     state: SettingsUiState,
     onClick: () -> Unit,
     onLanguageClick: (AppLanguage) -> Unit,
+    onButtonLayoutClick: (ButtonLayout) -> Unit,
 ) {
     when (row) {
         SettingsRow.DefaultLauncher -> Row(verticalAlignment = Alignment.CenterVertically) {
@@ -130,6 +142,12 @@ private fun RowControl(
             label = { stringResource(it.labelRes()) },
             onSelect = onLanguageClick,
         )
+        SettingsRow.ButtonLayout -> SettingsSegmented(
+            options = ButtonLayout.entries,
+            selected = LocalZeeButtonLayout.current,
+            label = { stringResource(it.labelRes()) },
+            onSelect = onButtonLayoutClick,
+        )
         SettingsRow.Sound -> SettingsToggle(checked = state.soundEnabled, onClick = onClick)
         SettingsRow.Licenses -> ZeeButton(
             label = stringResource(R.string.settings_licenses_action),
@@ -142,8 +160,14 @@ private fun RowControl(
 private fun SettingsRow.titleRes(): Int = when (this) {
     SettingsRow.DefaultLauncher -> R.string.settings_default_launcher_title
     SettingsRow.Language -> R.string.settings_language_title
+    SettingsRow.ButtonLayout -> R.string.settings_button_layout_title
     SettingsRow.Sound -> R.string.settings_sound_title
     SettingsRow.Licenses -> R.string.settings_licenses_title
+}
+
+private fun ButtonLayout.labelRes(): Int = when (this) {
+    ButtonLayout.Xbox -> R.string.settings_button_layout_xbox
+    ButtonLayout.PlayStation -> R.string.settings_button_layout_playstation
 }
 
 private fun AppLanguage.labelRes(): Int = when (this) {
